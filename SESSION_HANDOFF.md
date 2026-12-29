@@ -1,115 +1,57 @@
 # DOKUMEN SERAH TERIMA SESI (SESSION HANDOFF LEDGER)
-## Migrasi Lingkungan: Android Termux (HP) ➔ Laptop / PC (Desktop)
+## Sinkronisasi Ekosistem: Laptop -> HP (Termux) & Hermes Agent
 
-Dokumen ini disusun otomatis menggunakan skill `session-handoff` untuk menjamin transisi mulus tanpa degradasi konteks saat berpindah dari perangkat HP (Termux) ke Laptop/PC.
-
----
-
-## 1. Metadata Sesi & Lingkungan Asal
-- **Waktu Penyusunan**: 2026-11-18 07:20:00 (WITA / UTC+8)
-- **ID Percakapan Asal**: `7812630c-a6cf-455a-b06d-0bac277bbef4`
-- **Model / Provider Asal**: Antigravity Desktop (Windows 11)
-- **Perangkat Asal**: Laptop / PC (Windows 11) & Android Termux Tersinkronisasi
-- **Perangkat Tujuan**: Lintas Perangkat (Windows, macOS, Linux, Android Termux, Hermes Agent)
-- **Status Repositori Distribusi (`ucuk048/persona`)**:
-  - Remote: `https://github.com/ucuk048/persona.git`
-  - Branch: `main` (Sinkron dengan origin/main)
-  - Berkas Bundle Laptop: [`antigravity-laptop-bundle.zip`](https://github.com/ucuk048/persona/blob/main/antigravity-laptop-bundle.zip)
-  - Berkas Bundle Hermes: [`antigravity-hermes-bundle.zip`](https://github.com/ucuk048/persona/blob/main/antigravity-hermes-bundle.zip)
-  - Berkas Bundle HP: [`antigravity-hp-bundle.zip`](https://github.com/ucuk048/persona/blob/main/antigravity-hp-bundle.zip)
+Dokumen ini mencatat status pembaruan terkini seluruh paket bundle distribusi (`ucuk048/persona`) yang dibangun ulang dari konfigurasi aktif laptop.
 
 ---
 
-## 2. Ringkasan Eksekutif & Status Terkini Proyek
+## 1. Metadata Pembaruan & Lingkungan Asal
+- **Waktu Build:** `2026-12-29 23:52:50` (WITA / UTC+8)
+- **Lingkungan Asal:** Laptop Windows (`~/.gemini/` dan `~/.hermes/`)
+- **Perangkat Tujuan:** Laptop (Windows/macOS/Linux), HP Android (Termux), dan Hermes Agent (Nous Research)
+- **Status Audit Keamanan & Integritas:** `PASS` (`zipfile.testzip()` bersih, **`leaks=0`** tanpa token PAT/API key maupun path lokal `C:\Users\Administrator`)
+- **Repositori Distribusi:** `https://github.com/ucuk048/persona.git` (branch `main`)
 
-### A. Ekosistem Antigravity & Persona (776 Skills, 36 Plugins, 18 MCP Endpoints, Auto-Persona Always-On)
-- **Suite Baru Terintegrasi (2026-11-18)**:
-  - **PaperOrchestra (`google-research/paper-orchestra`)**: Multi-agent 5-tahap (Outline -> Literature -> Section Writer -> Plotting -> Autorater) + template CVPR/ICLR.
-  - **Academic Research Skills (`imbad0202/academic-research-skills` v3.24.3)**: `deep-research`, `sr-screener`, `academic-paper`, `academic-paper-reviewer`, `academic-pipeline`.
-  - **Laporan Generator v4.0 (`muadzhdz/laporan-generator`) & MenulisCep4t (`FRCHN-GSTN/MenulisCep4t`) & Naskah-ID (`nothinx/naskah-id`)**: Penyunting EYD V/KBBI, cek sitasi OpenAlex/Crossref (`periksa.py` & `openalex.py`), serta native MCP `laporan` untuk kompilasi PDF (Typst) & DOCX (Pandoc/OpenXML) 14 preset kampus.
-  - **Humanizer v4.0 (`blader/humanizer`)**: Eliminasi 26+ pola kalimat AI di seluruh bahasa.
-  - **Modern Web Guidance (`GoogleChrome/modern-web-guidance-src`) & Chrome DevTools MCP (`ChromeDevTools/chrome-devtools-mcp`)**: 262 fitur Web Platform Baseline, `chrome-extensions`, `web-baseline`, serta 8 skill live debugging Chrome DevTools.
-  - **Always-On Auto-Persona Router**: `config/rules/auto-persona-skills.md`, `config/rules/always-on-skills.md`, `config/AGENTS.md`, dan `config/GEMINI.md` memanggil skill otomatis sesuai konteks tanpa perlu diketik manual.
-- **Triad Persona Terkunci Permanen**:
-  - **Ponytail (FULL)**: *Lazy Senior Dev Mindset* (YAGNI, codebase reuse, standard library first, diff minimal).
-  - **Caveman Voice (FULL)**: *Token Killer Voice* (`[Objek] [Tindakan] [Alasan]. [Langkah berikutnya].`).
-  - **RTK Engine (FULL)**: *Rust Token Killer & Bash Compression Proxy* (pemangkasan output shell hingga 90%, pengawasan kuota konteks via `rtk gain`, dan orkestrasi 13 modular skills RTK).
-- **Protokol Inti Aktif**:
-  - **Universal Zero-Prompting Mutlak**: Seluruh domain (Frontend, Backend, Database, Security, Academic, Gamedev, 3D Blender, DevOps, Office, Scraping, Mobile Testing, Browser Automation) aktif otomatis tanpa mendikte pemanggilan skill.
-  - **Real-Browser Automation & Cloud Workspace**: FastMCP Browser suite (`fastmcp-browser`, `using-fastmcp-browser`, `automating-google-docs`, `automating-google-sheets`) untuk kendali peramban nyata (Chrome/Firefox) via loopback WebSocket, mitigasi canvas Docs/Sheets, dan semantik digest snapshots.
-  - **Modern UI/UX, Craft & Smart Skeletons**: Suite lengkap UI/UX modern dipadukan dengan `unslop` (redesain UI vibecoded, quiet chrome, deliberate spacing) dan `skullet` (smart measured skeletons lintas React/Vue/Svelte/Vanilla JS anti-CLS dari Lochie Axon).
-  - **Autonomous Mobile QA & Pentest Remediation**: Artemis suite (build APK, auto-deploy ADB, eksplorasi fitur menyeluruh ala Senior QA, audit OWASP Mobile Top 10, dan pembuatan DEFECT_LEDGER untuk auto-fix surgical-patch Antigravity).
-  - **Epistemic Integrity & Security Supremacy**: SANITY v3.0 Protocol (anti-halusinasi militer, 10 pilar integritas epistemik, eliminasi phantom functions & ghost files, sitasi sebelum asersi).
-  - **3D Modeling & Blender Pipeline**: 95 skills lengkap (Character Artist, Environment Artist, Hard Surface, Sculpting, Retopology, UV, Shaders, Rigging, Animation, dan Game Exporters ke Godot, Unity, Unreal).
-  - **Game Development 12 Engine**: 78 skills (Godot, Unity, Unreal Engine 5, Phaser, Three.js, Bevy, Love2D, Pygame, Roblox, Defold, Mechanics, AI, Level Design).
-  - **Application Re-engineering & Replication**: Replica suite (11 skills), Clone Website, Huashu Design (84 gaya visual), Scrapling, dan Android Reverse Engineering (JADX).
-  - **Security Guardian & OWASP 2025**: Cloudflare Vulnerability Discovery Harness, Strix Pentesting (9 skills), RTK Security Guardian.
-  - **Video & Multimedia Engineering**: FFmpeg Suite (cut, join, 9:16 reframe, captions, LUFS, HDR/SDR) dan Playwright Video Demo.
-  - **Universal Anti-Slop Suite & Humanizer-Indonesia**: Unrestricted natural phrasing, Turnitin-safe (< 20%), tagging `[PERLU DATA]`/`[PERLU RUJUKAN]`.
-- **Isolasi 3 Bundle Distribusi (~21 MB Bersih)**:
-  - `antigravity-hp-bundle.zip`: Dikhususkan untuk Android Termux (`/sdcard/Antigravity/` dan `~/.gemini/`).
-  - `antigravity-laptop-bundle.zip`: Bersih total dari path `/sdcard/`, workspace dinamis `./`, installer native multi-OS (`.bat`, `.ps1`, `.sh`).
-  - `antigravity-hermes-bundle.zip`: Bersih total dari `/sdcard/`, standard `agentskills.io` dan identitas global `SOUL.md`.
+| Berkas Bundle | Ukuran | Bytes | Part GitHub (`45 MiB`) | SHA-256 |
+| :--- | :--- | :--- | :--- | :--- |
+| `antigravity-laptop-bundle.zip` | `99.28 MB` | `104103994` | `3` part (`45` / `45` / `9.28 MB`) | `fd96e07708e0746595e0008081ba5f443814068f4220e2da3dbc1d9b6459ba88` |
+| `antigravity-hp-bundle.zip` | `99.27 MB` | `104088036` | `3` part (`45` / `45` / `9.27 MB`) | `d6069d1b9153521645e6b7bbd248d81948667b322b6c1e7bb6cbdee5ce1dc04e` |
+| `antigravity-hermes-bundle.zip` | `85.51 MB` | `89663172` | `2` part (`45` / `40.51 MB`) | `09ac23325a8904ba5ba3512475355f1a440e4f56b2aaa1430993ea11d6ea453e` |
 
-### B. Proyek LMS WordPress Mahasiswa PTIK (Tersimpan & Siap Pakai)
-- **Lokasi Proyek**: `/sdcard/Antigravity/lms-wordpress-ptik/`
-- **Paket Distribusi**: `/sdcard/Antigravity/lms-wordpress-ptik.zip` (51 MB)
-- **Kondisi**: Selesai 100%, Core WordPress + Tutor LMS + Astra + Database SQL + Panduan Dosen.
+Salinan zip utuh tersedia identik di root, `final/`, dan `update/`. Part upload GitHub (`<= 45 MiB` per file) tersedia di `parts/` lengkap dengan `manifest.json`, `SHA256SUMS.txt`, `merge_parts.ps1`, `merge_parts.bat`, dan `merge_parts.sh`.
 
 ---
 
-## 3. Langkah Setup Cepat di Laptop / PC Baru
+## 2. Ringkasan Komponen Terbundel (Terverifikasi)
 
-Untuk mengaktifkan lingkungan kerja yang identik di laptop Anda:
-
-### Langkah A: Unduh & Ekstrak Bundle Laptop
-1. Ambil berkas `antigravity-laptop-bundle.zip` dari repositori GitHub `ucuk048/persona` (atau via flashdisk/LocalSend dari HP).
-2. Ekstrak isi ZIP tersebut ke sebuah folder lokal di laptop Anda.
-
-### Langkah B: Jalankan Installer Otomatis
-- **Jika Menggunakan Windows:**
-  - Buka PowerShell (Run as Administrator), arahkan ke folder ekstraksi, dan jalankan:
-    ```powershell
-    .\install.ps1
-    ```
-    *(Atau klik kanan pada berkas `install.bat` dan pilih **Run as administrator**).*
-- **Jika Menggunakan Linux atau macOS:**
-  - Buka Terminal dan jalankan:
-    ```bash
-    chmod +x install.sh
-    ./install.sh
-    ```
-- *Hasil instalasi*: Seluruh **776 skills**, aturan `GEMINI.md`, dan izin *always-allow* otomatis terpasang di direktori konfigurasi laptop (`%USERPROFILE%\.gemini\` di Windows atau `~/.gemini/` di Mac/Linux).
+- **Total Skills:** **`3.750` skills** (`35.429` file skill, seluruh `SKILL.md` tervalidasi YAML ketat `bom=0 | bad=0` dan terindeks pada `config/skills.json`), termasuk tambahan terbaru `debounce-throttle`, `glosarium-istilah-penelitian` (521 istilah penelitian + 593 rumus & 135 pintasan Excel), `unm-jtik-typst` (+ 6 skill `unm-jtik-*` adaptasi `ITS-Typst/skills` ketat UNM-JTIK), `forensik-naskah`, `anatomy`, `animation-2-5d`, `mineru`, `claude-security`, `copy-any-ui`, `AI-Research-SKILLs`, `orca`, `claude-mem`, `GitNexus`, `remotion-skills`, `slopsans`, `blood-native`, `validatorjs-rs`, `python-humanize-rs`, `sleepytoken`, dan perbaikan `lenis/SKILL.md`.
+- **Plugins Aktif:** **`85` direktori plugin terbundel** + `swarm` bawaan (bebas `googlecloudtools.datacloud_telemetry.bak`), dipetakan via `config/plugin_skills_map.json`.
+- **Always-On Rules, Settings & Dokumen Inti:**
+  - `GEMINI.md` (router modular), `GEMINI_FULL.md`, `AGENTS.md`, `SOUL.md`, `AGY_COMMANDS.md`, `hooks.json`.
+  - **7 Always-On Rules** di `config/rules/`: `always-on-skills.md`, `antislop.md`, `auto-persona-skills.md` (diperbarui), `caveman.md`, `pedoman-skripsi-jtik-unm.md` (diperbarui), `ponytail.md`, `rtk-headroom.md`.
+  - **Settings & Permissions:** `config/config.json` (registry plugin & `userSettings` tersanitasi), `config/settings.json` (permissions & `autoApprove` tersanitasi), dan `antigravity-cli/settings.json` (`trustedWorkspaces: ["__HOME__"]`, tanpa encoded `statusLine` path lokal).
+  - **Updater:** `update_skills.py` (**`132` repositori terdaftar**).
+- **Subagents:** **`10` Konoha agent definitions** (`advisor`, `akatsuki`, `anbu`, `chunin`, `genin`, `jonin`, `kage`, `sannin`, `tokubetsu-jonin`, `yamanaka`).
+- **Global MCP Servers:**
+  - **Laptop (`config/mcp_config.json`, `34` endpoints):** termasuk `craft-anything` v0.7.0, `dart-mcp-server` (`Dart SDK 3.14.1`), `konoha` v2.2.23, `paper-search` v1.30.0, `unprompted` v4.3.3, `mendeley`, `wordcraft`, `genoffice`, `mroffice`, `laporan`, `graphify`, `context-mode`, `playwright`, `agent-device`, `autoclip`, `windows-mcp`, dan lainnya.
+  - **HP / Termux (`config/mcp_config.json`, `29` endpoints):** varian POSIX/HTTP tanpa biner khusus Windows.
+  - **Hermes (`mcp_config.json` & `mcp_servers.yaml`, `34` endpoints):** format native YAML Hermes (server bertoken dan `.exe` default `enabled: false`).
+- **Keamanan & Sanitasi:**
+  - Seluruh token PAT (`ghp_...`, `github_pat_...`, `AIza...`, `sk-...`) disterilkan menjadi placeholder (`YOUR_GITHUB_PAT_HERE`, `YOUR_FIGMA_PERSONAL_ACCESS_TOKEN`, dll.) termasuk pada template `README_BACKUP.md`.
+  - `globalPermissionGrants`, `remoteControlHostname`, `remoteControlEnabled`, `PATH` mesin lokal, dan seluruh path `C:\Users\Administrator` disterilkan menjadi `__HOME__`.
 
 ---
 
-## 4. Berkas Kritis & Referensi Kunci
+## 3. Cara Menggabungkan Part GitHub & Memasang
 
-| Nama Berkas | Lokasi di Repositori / Sistem | Fungsi |
-| :--- | :--- | :--- |
-| `antigravity-laptop-bundle.zip` | Root repo `ucuk048/persona` | Paket instalasi lengkap untuk PC/Laptop (~35.2 MB) |
-| `antigravity-hp-bundle.zip` | Root repo `ucuk048/persona` | Paket instalasi lengkap untuk Android Termux (~35.2 MB) |
-| `antigravity-hermes-bundle.zip` | Root repo `ucuk048/persona` | Paket instalasi Hermes Agent standard agentskills.io (~35.2 MB) |
-| `README.md` | Root repo `ucuk048/persona` | Dokumentasi arsitektur 776 skills & 17 kluster |
-| `AGY_COMMANDS.md` | Di dalam bundle laptop / HP | Buku panduan perintah cepat CLI & skill |
-| `GEMINI.md` | `laptop_bundle/config/GEMINI.md` | Aturan sistem desktop (bebas path HP) |
+### A. Menggabungkan Part (`parts/`)
+- **Windows (PowerShell):** `.\parts\merge_parts.ps1` (atau double-click `parts\merge_parts.bat`)
+- **Linux / macOS / Termux:** `chmod +x parts/merge_parts.sh && ./parts/merge_parts.sh`
 
----
+Skrip otomatis menggabungkan seluruh `.part*` kembali ke zip utama di root dan memvalidasi kecocokan **SHA-256**.
 
-## 5. Blok Prompt Sambung Sesi di Laptop (Laptop Kickstart Prompt)
-
-> **Petunjuk**: Setelah membuka terminal/CLI di laptop Anda (Gemini CLI / Antigravity / Claude / Cursor), salin seluruh isi teks di dalam kotak kode di bawah ini dan tempelkan sebagai prompt pertama:
-
-```text
-Halo! Saya melanjutkan sesi kerja dari HP (Android Termux) ke Laptop.
-Seluruh konfigurasi sistem, 776 skills (17 kluster), dan histori pengerjaan telah tercatat pada dokumen `SESSION_HANDOFF.md`.
-
-Instruksi Onboarding Instan di Laptop:
-1. Konfirmasi bahwa Anda telah mengenali persona inti yang terkunci permanen:
-   - Ponytail (Lazy Senior Dev Mindset / YAGNI / Codebase Reuse / Minimal Patch).
-   - Caveman Voice (Terse & High-Signal: [Objek] [Tindakan] [Alasan]. [Langkah berikutnya].).
-   - RTK Engine (Token Efficiency & Bash Filter hingga 90%).
-2. Terapkan standar kerja Universal Zero-Prompting pada seluruh domain (Frontend, Backend, Database, Security, Blender 3D, Gamedev, Office, Academic).
-3. Beroperasi pada direktori kerja proyek desktop (Current Working Directory `./`).
-4. Laporkan kesiapan Anda dalam format ringkas Caveman Voice dan tanyakan instruksi tugas berikutnya yang ingin dikerjakan di laptop.
-```
+### B. Pemasangan di Perangkat Tujuan
+- **Laptop Windows:** Ekstrak `antigravity-laptop-bundle.zip` lalu jalankan `.\install.ps1` (atau `install.bat`). Installer kini turut memasang `config/settings.json` beserta backup `.bak`.
+- **Laptop Linux / macOS:** Ekstrak lalu jalankan `chmod +x install.sh && ./install.sh`.
+- **HP Android (Termux):** Ekstrak `antigravity-hp-bundle.zip` lalu jalankan `chmod +x install.sh && ./install.sh`.
+- **Hermes Agent:** Ekstrak `antigravity-hermes-bundle.zip` lalu jalankan `.\install.ps1` (Windows) atau `chmod +x install.sh && ./install.sh` (Linux/macOS).

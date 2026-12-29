@@ -1,0 +1,5 @@
+# Full untrimmed Google Drive archives (exceed GitHub 100 MiB per-file limit)
+gdrive-full/
+_rebuild_staging/
+*.bak
+*.tmp

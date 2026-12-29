@@ -1,0 +1,74 @@
+{
+  "chunk_bytes": 47185920,
+  "bundles": {
+    "antigravity-laptop-bundle.zip": {
+      "bytes": 104103994,
+      "size_mb": 99.28,
+      "sha256": "fd96e07708e0746595e0008081ba5f443814068f4220e2da3dbc1d9b6459ba88",
+      "parts": [
+        {
+          "file": "antigravity-laptop-bundle.zip.part01",
+          "bytes": 47185920,
+          "size_mb": 45.0,
+          "sha256": "39a54387698a09ce7429d392f5bda7fe106305e2bf2e471a7e0711c55fa7b8b1"
+        },
+        {
+          "file": "antigravity-laptop-bundle.zip.part02",
+          "bytes": 47185920,
+          "size_mb": 45.0,
+          "sha256": "060a14dbcd0743ee424e0740fbcb392569b2099b9d1cb726b659b636389e1ac8"
+        },
+        {
+          "file": "antigravity-laptop-bundle.zip.part03",
+          "bytes": 9732154,
+          "size_mb": 9.28,
+          "sha256": "9b3450f9b0e3b7ab050dcedcce15f317f86c46b0e26fcba349d1c8519f600c6f"
+        }
+      ]
+    },
+    "antigravity-hp-bundle.zip": {
+      "bytes": 104088036,
+      "size_mb": 99.27,
+      "sha256": "d6069d1b9153521645e6b7bbd248d81948667b322b6c1e7bb6cbdee5ce1dc04e",
+      "parts": [
+        {
+          "file": "antigravity-hp-bundle.zip.part01",
+          "bytes": 47185920,
+          "size_mb": 45.0,
+          "sha256": "d9ccccc9c718cc0e29a8a9c138071f97dd815b69dbfd057e827cb0dc5e951cf2"
+        },
+        {
+          "file": "antigravity-hp-bundle.zip.part02",
+          "bytes": 47185920,
+          "size_mb": 45.0,
+          "sha256": "9a1f88edc60553447bd71262b603cccbe718d03d56c024a0c726317eb673212b"
+        },
+        {
+          "file": "antigravity-hp-bundle.zip.part03",
+          "bytes": 9716196,
+          "size_mb": 9.27,
+          "sha256": "ecc02ae9f79f57cc52b366e0e2b8c7fde3f0c537e0a3186042756c9ac8f4f010"
+        }
+      ]
+    },
+    "antigravity-hermes-bundle.zip": {
+      "bytes": 89663172,
+      "size_mb": 85.51,
+      "sha256": "09ac23325a8904ba5ba3512475355f1a440e4f56b2aaa1430993ea11d6ea453e",
+      "parts": [
+        {
+          "file": "antigravity-hermes-bundle.zip.part01",
+          "bytes": 47185920,
+          "size_mb": 45.0,
+          "sha256": "da14ee99bcbb2a4a7d408405b66f485eb3e78df8c414aef7f419b40270f28828"
+        },
+        {
+          "file": "antigravity-hermes-bundle.zip.part02",
+          "bytes": 42477252,
+          "size_mb": 40.51,
+          "sha256": "d6f64178541655ba4c7b0a6e3e8f5847876def76756ab2c65e38707b6d8202df"
+        }
+      ]
+    }
+  }
+}
